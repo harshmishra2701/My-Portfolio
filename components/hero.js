@@ -4,7 +4,7 @@ export default function Hero() {
     el.className = "hero";
 
     el.innerHTML = `
-        <img src="./own.jpg" alt="Profile Picture">
+        <img src="./own.png" alt="Profile Picture">
         <div class="hero-text">
             <h2>
                 I am 
