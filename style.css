@@ -84,10 +84,9 @@
 
         @keyframes anim {
         0% { transform: translateY(0%); }
-        20% { transform: translateY(-100%); }
-        40% { transform: translateY(-200%); }
-        60% { transform: translateY(-300%); }
-        80% { transform: translateY(-400%); }
+        25% { transform: translateY(-100%); }
+        50% { transform: translateY(-200%); }
+        75% { transform: translateY(-300%); }
         100% { transform: translateY(0%); }
         }
 
@@ -188,6 +187,11 @@
         color: #fff;
         }
 
+        /* Keep the rotating title on one line */
+        .hero-text h2:first-child {
+        white-space: nowrap;
+        }
+
         .hero-text p {
         font-size: 18px;
         line-height: 1.7;
@@ -216,6 +220,10 @@
         line-height: 1.8;
         color: #bbb;
         max-width: 800px;
+        }
+
+        .about-text p + p {
+        margin-top: 18px;
         }
 
         .about-container {
@@ -332,6 +340,11 @@
         margin-bottom: 10px;
         }
 
+        /* Black icons, flipped to white for the dark theme */
+        .skill img.invert {
+        filter: invert(1);
+        }
+
         .skill span {
         display: block;
         font-size: 14px;
@@ -422,24 +435,12 @@
 
         .project-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 25px;
         }
 
         /* Responsive Adjustments */
-        @media (max-width: 1024px) {
-        .project-grid {
-            grid-template-columns: repeat(3, 1fr);
-        }
-        }
-
         @media (max-width: 768px) {
-        .project-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-        }
-
-        @media (max-width: 480px) {
         .project-grid {
             grid-template-columns: 1fr;
         }
@@ -507,6 +508,113 @@
             text-decoration: none;
         }
 
+
+        .project-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .project-logo {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+        border-radius: 6px;
+        vertical-align: middle;
+        }
+
+        .project-card ul {
+        margin-top: 10px;
+        padding-left: 20px;
+        color: #aaa;
+        font-size: 15px;
+        line-height: 1.6;
+        }
+
+        .project-card .tag {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 2px 10px;
+        border-radius: 12px;
+        background: rgba(255, 75, 75, 0.15);
+        color: #ff4b4b;
+        font-size: 12px;
+        font-weight: 500;
+        vertical-align: middle;
+        }
+
+        .project-card .project-tech {
+        margin-top: 10px;
+        }
+
+        .project-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+        }
+
+        .project-links a {
+        padding: 7px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        color: #fff;
+        font-size: 14px;
+        transition: background 0.3s ease;
+        }
+
+        .project-links a:hover {
+        background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* =========================
+        EXPERIENCE SECTION
+        ========================= */
+        #experience {
+        background-color: #0f0f0f;
+        }
+
+        #experience h2 {
+        font-size: 32px;
+        margin-bottom: 30px;
+        }
+
+        .timeline {
+        margin-bottom: 60px;
+        }
+
+        .timeline-item {
+        padding: 0 0 25px 25px;
+        border-left: 2px solid #ff4b4b;
+        color: #aaa;
+        line-height: 1.7;
+        }
+
+        .timeline-item:last-child {
+        padding-bottom: 0;
+        }
+
+        .timeline-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 20px;
+        }
+
+        .timeline-item h3 {
+        color: #fff;
+        }
+
+        .timeline-item a {
+        color: #ff4b4b;
+        }
+
+        .timeline-item ul {
+        padding-left: 20px;
+        }
 
         /* =========================
         CONTACT SECTION
@@ -718,5 +826,9 @@
         }
         }
 
-        
-
+        @media (max-width: 350px) {
+        .hero {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+        }
